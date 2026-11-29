@@ -145,13 +145,11 @@ class ControllerExtensionPaymentCoincircuit extends Controller {
 		// this same request is not yet in the session's loaded permission
 		// list, so checking it would silently skip table creation on the
 		// first install.
+		// Do not grant permissions here either: core already grants access and
+		// modify before calling install(), and a grant here would let a user
+		// with only 'access' give themselves 'modify' by calling this route.
 		$this->load->model('extension/payment/coincircuit');
 		$this->model_extension_payment_coincircuit->install();
-
-		// Grant the installing admin access to the settings page immediately.
-		$this->load->model('user/user_group');
-		$this->model_user_user_group->addPermission($this->user->getGroupId(), 'access', 'extension/payment/coincircuit');
-		$this->model_user_user_group->addPermission($this->user->getGroupId(), 'modify', 'extension/payment/coincircuit');
 
 		// Seed working defaults using standard OpenCart order status ids
 		// (1 Pending, 2 Processing, 10 Failed, 11 Refunded, 14 Expired).
